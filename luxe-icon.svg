@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 76" fill="none" aria-label="LUXE_HOMES emblem">
+  <defs>
+    <clipPath id="icon-gable-clip">
+      <polygon points="48,6 84,39 84,64 12,64 12,39"/>
+    </clipPath>
+  </defs>
+  <!-- Left & right outer architectural wings -->
+  <path d="M8 70V45L24 32V70H16V49L8 56V70Z" fill="#1B1B19"/>
+  <path d="M88 70V45L72 32V70H80V49L88 56V70Z" fill="#1B1B19"/>
+  <!-- Central Ghana flag pitched gable -->
+  <g clip-path="url(#icon-gable-clip)">
+    <rect x="12" y="6" width="72" height="20" fill="#CE1126"/>
+    <rect x="12" y="26" width="72" height="19" fill="#FCD116"/>
+    <rect x="12" y="45" width="72" height="19" fill="#006B3F"/>
+    <polygon points="48,28.5 49.9,33.8 55.5,33.8 51,37 52.7,42.3 48,39.1 43.3,42.3 45,37 40.5,33.8 46.1,33.8" fill="#111111"/>
+  </g>
+  <!-- Doorway arch & dark roof outline -->
+  <path d="M39 70V53C39 48.03 43.03 44 48 44C52.97 44 57 48.03 57 53V70H39Z" fill="#FCFAF6"/>
+  <path d="M22 70V45L48 21L74 45V70H65V49L48 33.5L31 49V70H22Z" fill="#1B1B19"/>
+</svg>

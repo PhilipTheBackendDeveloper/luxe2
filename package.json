@@ -1,0 +1,18 @@
+{
+  "name": "luxe-homes-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LUXE_HOMES custom furniture catalogue and quote-first store",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^7.2.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0"
+  }
+}
