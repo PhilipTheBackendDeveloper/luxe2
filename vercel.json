@@ -10,7 +10,7 @@
     },
     {
       "source": "/",
-      "destination": "/index-2.html"
+      "destination": "/index.html"
     }
   ]
 }

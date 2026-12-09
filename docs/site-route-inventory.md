@@ -2,9 +2,9 @@
 
 All pages are served from the project root by `server.js`. The shared header,
 footer, brand styles and page behavior live in `js/luxe-store.js` and
-`css/luxe-theme.css`. Legacy pages redirect before their template markup is
-served. `/` and `/index.html` resolve to the one canonical homepage,
-`/index-2.html`.
+`css/luxe-theme.css`. Legacy pages redirect before their template markup is served. `/` and
+`/index.html` serve the canonical homepage without a client redirect.
+`/index-2.html` remains as a compatibility copy of the same homepage.
 
 | File / route | Disposition | Public destination or purpose |
 | --- | --- | --- |
@@ -31,8 +31,8 @@ served. `/` and `/index.html` resolve to the one canonical homepage,
 | `delivery-policy.html` | Transform | Delivery availability and fee disclosure |
 | `faqs.html` | Transform | Custom furniture ordering FAQs |
 | `forgot-password.html` | Redirect | `/contact.html` (no customer account system) |
-| `index-2.html` | Keep | Sole canonical homepage |
-| `index.html` | Redirect | `/index-2.html` |
+| `index-2.html` | Keep | Compatibility copy of the homepage |
+| `index.html` | Keep | Canonical homepage file, served at `/` and `/index.html` |
 | `login.html` | Redirect | `/contact.html` (no customer account system) |
 | `order-received.html` | Transform | Quote status and approved-payment flow |
 | `privacy-policy.html` | Transform | Website data-use notice |

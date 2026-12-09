@@ -1,6 +1,6 @@
 # LUXE_HOMES
 
-The site keeps the selected multipage template arrangement and serves `index-2.html` as the canonical home page. The Node/Express server provides a SQLite-backed made-to-order catalogue, visitor favorites and quote basket, quote requests and contact enquiries.
+The site keeps the selected multipage template arrangement and serves `index.html` as the canonical home page. `index-2.html` remains as a compatibility copy. The Node/Express server provides a SQLite-backed made-to-order catalogue, visitor favorites and quote basket, quote requests and contact enquiries.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ The SQLite database is created at `data/luxe-homes.sqlite`. The database and env
 ## Deploy the website on Vercel
 
 Vercel builds the HTML, styles, scripts, images and fonts into `dist/`, then
-serves the root URL as `index-2.html`. The Vercel build does not deploy
+routes the root URL internally to `index.html`. The Vercel build does not deploy
 `server.js`: it starts an Express listener and writes to a local SQLite file,
 while Vercel Functions have an ephemeral filesystem. Instead, `/api/*` is
 handled by a Vercel Function that stores catalogue data, favorites, quote

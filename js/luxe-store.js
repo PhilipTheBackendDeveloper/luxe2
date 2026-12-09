@@ -6,11 +6,10 @@
     const visitorId = getVisitorId();
     const localFavoritesKey = `luxe_favorites_${visitorId}`;
     const localCartKey = `luxe_cart_${visitorId}`;
-    const file = location.pathname.split('/').pop() || 'index-2.html';
+    const file = location.pathname.split('/').pop() || 'index.html';
     const brandDescription = 'Custom furniture and interior design in Ablekuma, Accra. Explore made-to-order furniture and request a tailored quote from LUXE_HOMES.';
     const routeRedirects = {
         '$.html': '/404.html',
-        'index.html': '/index-2.html',
         'conntact.html': '/contact.html',
         'testimonials.html': '/projects.html',
         'blog.html': '/projects.html',
@@ -241,6 +240,7 @@
         icon.href = '/luxe-icon.svg';
         icon.type = 'image/svg+xml';
         const pageTitles = {
+            'index.html': 'Custom Furniture & Interior Design in Accra | LUXE_HOMES',
             'index-2.html': 'Custom Furniture & Interior Design in Accra | LUXE_HOMES',
             'products.html': 'Shop Custom Furniture | LUXE_HOMES',
             'product-single.html': 'Custom Furniture | LUXE_HOMES',
@@ -280,7 +280,7 @@
             '404.html': 'Page not found'
         };
         if (pageHeadings[file]) setPageHeading(pageHeadings[file]);
-        const home = file === 'index-2.html' || file === '';
+        const home = file === 'index.html' || file === 'index-2.html' || file === '';
         const shop = ['products.html', 'product-single.html'].includes(file);
         const custom = file === 'custom-furniture.html';
         const projects = ['projects.html', 'testimonials.html'].includes(file);
@@ -1262,7 +1262,7 @@
         } catch (error) {
             if (!isBackendUnavailable(error)) console.error('LUXE_HOMES health check failed.', error);
         }
-        if (file === 'index-2.html' || file === '') await renderHome();
+        if (file === 'index.html' || file === 'index-2.html' || file === '') await renderHome();
         if (file === 'products.html') await renderProductList();
         if (file === 'product-single.html') await renderProduct();
         if (file === 'account-wishlist.html' || file === 'saved-items.html') await renderFavorites();

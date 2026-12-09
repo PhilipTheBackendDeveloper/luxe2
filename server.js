@@ -500,7 +500,7 @@ app.get('/sitemap.xml', (req, res) => {
         return res.status(503).type('text').send('Set PUBLIC_SITE_URL to the production site origin to generate the sitemap.');
     }
     const paths = [
-        '/index-2.html', '/products.html', '/custom-furniture.html', '/projects.html',
+        '/', '/products.html', '/custom-furniture.html', '/projects.html',
         '/about.html', '/contact.html', '/faqs.html', '/delivery-policy.html',
         '/refund-return.html', '/cancellation-policy.html', '/privacy-policy.html',
         '/term-condition.html',
@@ -536,6 +536,7 @@ const legacyRedirects = new Map([
 ]);
 
 const pageMetadata = {
+    'index.html': ['Custom Furniture & Interior Design in Accra | LUXE_HOMES', 'Custom furniture and interior design in Ablekuma, Accra. Explore made-to-order furniture and request a tailored quote.'],
     'index-2.html': ['Custom Furniture & Interior Design in Accra | LUXE_HOMES', 'Custom furniture and interior design in Ablekuma, Accra. Explore made-to-order furniture and request a tailored quote.'],
     'products.html': ['Shop Custom Furniture | LUXE_HOMES', 'Explore made-to-order furniture for living rooms, bedrooms, dining and storage. Request a tailored quote from LUXE_HOMES in Accra.'],
     'product-single.html': ['Custom Furniture | LUXE_HOMES', 'Explore custom furniture made to order by LUXE_HOMES in Ablekuma, Accra.'],
@@ -597,9 +598,11 @@ function sendHtmlPage(fileName, res, status = 200, req) {
         }
         const isIndexable = !noIndexFiles.has(fileName) && !legacyRedirects.has(fileName) && !invalidProductSlug;
         const productSlug = req?.query?.slug;
-        const canonicalPath = fileName === 'product-single.html' && typeof productSlug === 'string' && products.some(product => product[1] === productSlug)
-            ? `/product-single.html?slug=${encodeURIComponent(productSlug)}`
-            : `/${fileName}`;
+        const canonicalPath = fileName === 'index.html' || fileName === 'index-2.html'
+            ? '/'
+            : fileName === 'product-single.html' && typeof productSlug === 'string' && products.some(product => product[1] === productSlug)
+                ? `/product-single.html?slug=${encodeURIComponent(productSlug)}`
+                : `/${fileName}`;
         const canonical = publicOrigin && isIndexable
             ? `<link rel="canonical" href="${publicOrigin}${canonicalPath}"><meta property="og:url" content="${publicOrigin}${canonicalPath}">`
             : '';
@@ -608,8 +611,7 @@ function sendHtmlPage(fileName, res, status = 200, req) {
     });
 }
 
-app.get('/', (req, res) => res.redirect(301, '/index-2.html'));
-app.get('/index.html', (req, res) => res.redirect(301, '/index-2.html'));
+app.get('/', (req, res) => sendHtmlPage('index.html', res, 200, req));
 
 app.get(/.*\.html$/, (req, res, next) => {
     if (req.path.slice(1).includes('/')) return next();
