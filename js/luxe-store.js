@@ -47,7 +47,7 @@
     };
     const catalogSorts = ['featured', 'name-asc', 'name-desc', 'category'];
     let catalogRequest = 0;
-    let backendState = 'unknown';
+    let backendState = document.documentElement.dataset.luxeStaticMode === 'true' ? 'unavailable' : 'unknown';
     let searchDebounce;
     const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -196,6 +196,10 @@
         } catch (error) {
             backendState = 'unavailable';
             throw backendUnavailableError(error);
+        }
+        if (response.status >= 500) {
+            backendState = 'unavailable';
+            throw backendUnavailableError(new Error('The server-side API is unavailable.'));
         }
         if (!response.headers.get('content-type')?.includes('application/json')) {
             backendState = 'unavailable';
@@ -947,7 +951,7 @@
             <div class="luxe-form-field"><label for="quote-date">Required-by date (optional)</label><input id="quote-date" name="requiredBy" type="date"></div>
             <div class="luxe-form-field"><label for="quote-delivery">Delivery location</label><input id="quote-delivery" name="deliveryLocation" maxlength="160"></div>
             <div class="luxe-form-field full"><label for="quote-notes">Reference and additional details</label><textarea id="quote-notes" name="notes" maxlength="2000" placeholder="Describe the room, reference image, preferred materials, and anything else we should know."></textarea></div>
-            <div class="luxe-form-field full"><p>We will review your request and confirm a quote. Payment is available only after LUXE_HOMES approves an amount.</p></div>
+            <div class="luxe-form-field full"><p>After a successful submission, we will review your request and confirm a quote. If the site says it was not sent, please call LUXE_HOMES. No payment is taken at this stage.</p></div>
             <div class="luxe-form-field full"><button class="btn-default btn-accent" type="submit">Submit Quote Request</button><p class="luxe-status" aria-live="polite"></p></div>
         </form>`;
     }
@@ -957,7 +961,7 @@
         if (!container) return;
         const cart = await loadCart().catch(() => []);
         container.innerHTML = `<div class="row"><div class="col-xl-7"><div class="checkout-form-box">
-            <h2>Request your custom quote</h2><p>Share the details below. We will review your item list and contact you to confirm specifications and price.</p>${quoteFormMarkup()}
+            <h2>Request your custom quote</h2><p>Share the details below. Once we receive your request, we will review the item list and contact you to confirm specifications and price.</p>${quoteFormMarkup()}
             </div></div><div class="col-xl-5"><aside class="page-single-sidebar"><div class="order-summary-box"><h2>Items to quote</h2>${cart.length ? cart.map(item => `<div class="luxe-quote-item"><img src="/images/${escapeHtml(item.image)}" alt=""><div><h3>${escapeHtml(item.name)}</h3><p>Quantity: ${item.quantity}</p></div></div>`).join('') : '<p>Your quote request can include items from the catalogue. You can also describe a new custom piece in the form.</p>'}
             <p class="luxe-product-meta">No payment is taken when submitting a quote request.</p></div></aside></div></div>`;
         bindQuoteForm();
@@ -1152,7 +1156,7 @@
             'refund-return.html': ['Refunds & repairs', 'Custom-order, cancellation, damage and repair terms must be confirmed in writing for each order before a deposit or payment is made. Contact LUXE_HOMES for the current terms.'],
             'cancellation-policy.html': ['Order changes & cancellations', 'Please request and agree the applicable cancellation and change terms in writing before confirming a custom order.'],
             'term-condition.html': ['Terms of service', 'Product dimensions, materials, finish, lead time, delivery and payment terms are confirmed in the written quote for each custom order. No unverified terms are implied by this page.'],
-            'privacy-policy.html': ['Privacy notice', 'Quote requests and contact messages are stored by the website so LUXE_HOMES can review them. The site also stores your saved furniture and quote basket in its database using a browser-generated visitor ID. Do not send sensitive personal information through these forms. Contact LUXE_HOMES to ask about your submitted information.']
+            'privacy-policy.html': ['Privacy notice', 'Quote and contact details are submitted only when the website confirms the request was sent. If a form says it was not sent, the details were not stored; contact LUXE_HOMES directly instead. Saved furniture and quote baskets are kept in your browser when no backend is connected, or associated with a browser-generated visitor ID when a backend is enabled. Do not send sensitive personal information through these forms. Contact LUXE_HOMES to ask about submitted information.']
         }[file];
         if (!copy) return;
         setPageHeading(copy[0]);

@@ -19,15 +19,45 @@ sent, rather than claiming that a local preview submission was received.
 
 The SQLite database is created at `data/luxe-homes.sqlite`. The database and environment file are excluded from version control.
 
+## Deploy the website on Vercel
+
+Vercel builds the HTML, styles, scripts, images and fonts into `dist/`, then
+serves the root URL as `index-2.html`. The Vercel build does not deploy
+`server.js`: it starts an Express listener and writes to a local SQLite file,
+while Vercel Functions have an ephemeral filesystem. Instead, `/api/*` is
+handled by a Vercel Function that stores catalogue data, favorites, quote
+baskets, quote requests and contact enquiries in Neon PostgreSQL.
+
+No environment variables or database setup are required to deploy the site.
+When `DATABASE_URL` is absent during the build, the site starts in
+browser-storage mode: catalogue browsing, search, filters, favorites and the
+quote basket use the built-in catalogue and local storage without calling the
+API. Quote and contact forms clearly report that the request was not sent;
+they do not claim to store it. This is suitable for a no-configuration launch,
+but those submissions are not persisted.
+
+For durable submissions and admin access later, add a Neon connection string
+as `DATABASE_URL` and a private random `ADMIN_API_TOKEN` (at least 32
+characters) in Vercel and redeploy. The build will then enable the API, which
+creates its tables and seeds the catalogue on its first request. Keep
+credentials out of source control and browser code.
+Add the same variables to Preview or Development environments if those
+deployments need the backend.
+
 The public page inventory and route dispositions are in
 [`docs/site-route-inventory.md`](docs/site-route-inventory.md). The interactive
 control checklist is in [`docs/site-click-matrix.md`](docs/site-click-matrix.md).
 
 ## Quotes and payments
 
-Furniture is listed as **Request a Quote** because verified catalogue prices were not supplied. Catalogue names and images are illustrative starting points, not confirmed current inventory or specifications. Customers submit a quote request at `/checkout.html` or `/custom-furniture.html`; the request is stored in SQLite. LUXE_HOMES can review and approve a GHS total at `/admin.html` using `ADMIN_API_TOKEN`. The same page lists contact enquiries. Customers can then use their quote status page to pay the approved amount through Paystack.
+Furniture is listed as **Request a Quote** because verified catalogue prices were not supplied. Catalogue names and images are illustrative starting points, not confirmed current inventory or specifications. Customers submit a quote request at `/checkout.html` or `/custom-furniture.html`; local Express development stores it in SQLite, while Vercel stores it in Neon. LUXE_HOMES can review and approve a GHS total at `/admin.html` using `ADMIN_API_TOKEN`. The same page lists contact enquiries. Customers can then use their quote status page to pay the approved amount through Paystack.
 
-To enable Paystack, configure `PAYSTACK_SECRET_KEY` and set `BASE_URL` to the public HTTPS origin. Register `${BASE_URL}/api/paystack/webhook` as a Paystack webhook. Payment amounts are set only by an authorized admin and verified against Paystack before an order is marked paid. Do not put secret keys in browser code or commit them.
+To enable Paystack, configure `PAYSTACK_SECRET_KEY` in Vercel and register
+`https://your-domain/api/paystack/webhook` as a Paystack webhook. Set `BASE_URL`
+to the public HTTPS origin if needed; the Vercel API otherwise uses the incoming
+site origin for the payment callback. Payment amounts are set only by an
+authorized admin and verified against Paystack before an order is marked paid.
+Do not put secret keys in browser code or commit them.
 
 The quote status token is kept in the submitting browser's local storage. Customers should return to that browser to check approval and pay. No customer account/password flow is used.
 
